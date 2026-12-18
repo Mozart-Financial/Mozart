@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mozart.financial/sitemap.xml
+Sitemap: https://www.trymozart.ai/sitemap.xml
