@@ -9,7 +9,7 @@ if (!Object.hasOwn(titles, slug)) location.replace('/careers');
 else {
   document.getElementById('application-role').textContent = titles[slug];
   document.getElementById('role-slug').value = slug;
-  document.title = `Apply: ${titles[slug]} — Mozart Financial`;
+  document.title = `Apply: ${titles[slug]} — Mozart`;
 }
 const form = document.getElementById('application-form');
 const status = document.getElementById('application-status');

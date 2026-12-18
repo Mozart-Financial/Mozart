@@ -1,6 +1,6 @@
-// Confirmed contact destination for Mozart Financial.
-const CONTACT_URL = 'https://calendly.com/mozartfinancial/mozart-intro-call-clone';
-const CONTACT_LABEL = 'Prefer email? start@mozart.financial';
+// Confirmed contact destination for Mozart.
+const CONTACT_URL = 'https://calendly.com/trymozart/mozart-intro-call-clone';
+const CONTACT_LABEL = 'Prefer email? parth@trymozart.ai';
 document.querySelector('#contact-cta').href = CONTACT_URL;
 document.querySelector('#contact-email').textContent = CONTACT_LABEL;
 document.querySelector('#year').textContent = new Date().getFullYear();
