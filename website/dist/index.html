@@ -49,13 +49,21 @@
   <section class="example" aria-label="Try Mozart on a sample invoice">
     <div class="demo">
       <div class="try" id="try">
-        <h2><span class="spark"><svg aria-hidden="true"><use href="#star"/></svg></span>See it in action</h2>
-        <p class="intro" id="intro">You’re the buyer. Mozart will call you about a $1,840 short payment on a sample invoice.</p>
+        <p class="tag-line">The problem <span>· Sample invoice #1937</span></p>
+        <h2>A retailer paid <em>$1,840</em> too little</h2>
         <button class="invoice" id="inspect" aria-label="Review the short payment on sample invoice 1937">
           <span class="s-icon"><svg aria-hidden="true"><use href="#file"/></svg></span>
-          <span><strong>Sample invoice #1937</strong><small>$11,040 billed · $9,200 paid</small></span>
-          <b>$1,840</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg>
+          <span class="sum"><span>Billed<b>$11,040</b></span><i>−</i><span>Paid<b>$9,200</b></span><i>=</i><span class="gap">Missing<b>$1,840</b></span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg>
         </button>
+        <p class="tag-line">What Mozart does</p>
+        <ol class="plan">
+          <li class="done"><i><svg aria-hidden="true"><use href="#tick"/></svg></i><p><strong>Spots the gap</strong> by matching the payment to the invoice.</p></li>
+          <li class="now"><i>2</i><p id="step"><strong>Calls the buyer</strong> to ask why, once you approve.</p></li>
+          <li><i>3</i><p><strong>Follows up</strong> until the $1,840 is settled.</p></li>
+        </ol>
+        <div class="turn">
+        <p class="intro" id="intro"><strong>Try step 2.</strong> You play the buyer, and Mozart calls you.</p>
         <div class="modes" role="group" aria-label="Choose how to hear from Mozart">
           <button data-channel="tel" aria-pressed="true"><svg aria-hidden="true"><use href="#phone"/></svg>Call me</button>
           <button data-channel="email" aria-pressed="false"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</button>
@@ -66,6 +74,7 @@
           <button class="btn lime" type="submit"><span id="cta">Call me</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </form>
         <p class="local" id="notice" aria-live="polite">By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.</p>
+        </div>
       </div>
       <div class="try" id="result" tabindex="-1" hidden>
         <button class="back" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back</button>

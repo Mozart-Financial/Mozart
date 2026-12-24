@@ -74,13 +74,15 @@ const channels=document.querySelectorAll('[data-channel]');
 const cta=select('#demo-form button');
 const wording={
   tel:{label:'Phone number',hint:'US or Canadian phone number',cta:'Call me',busy:'Calling…',
-    intro:'You’re the buyer. Mozart will call you about a $1,840 short payment on a sample invoice.',
+    step:'<strong>Calls the buyer</strong> to ask why, once you approve.',
+    intro:'<strong>Try step 2.</strong> You play the buyer, and Mozart calls you.',
     notice:'By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.',
     contact:'We’ve already called this number for a demo. Try again another day, or try email.',
     off:'Demo calls are paused right now. Try email, or book a demo.',
     unknown:'We couldn’t confirm the call. If your phone doesn’t ring in the next minute, try email.'},
   email:{label:'Email address',hint:'Your email address',cta:'Email me',busy:'Sending…',
-    intro:'You’re the buyer. Mozart will email you about a $1,840 short payment on a sample invoice.',
+    step:'<strong>Emails the buyer</strong> to ask why, once you approve.',
+    intro:'<strong>Try step 2.</strong> You play the buyer, and Mozart emails you.',
     notice:'One demo email, sent once. No mailing list.',
     contact:'We’ve already emailed this address a demo. Check your inbox or spam folder.',
     off:'Demo emails are paused right now. Please book a demo instead.',
@@ -101,7 +103,8 @@ function pick(channel) {
   contact.setAttribute('aria-label',words.label);
   contact.placeholder=words.hint;
   select('#cta').textContent=words.cta;
-  select('#intro').textContent=words.intro;
+  select('#step').innerHTML=words.step;
+  select('#intro').innerHTML=words.intro;
   notice(words.notice);
 }
 channels.forEach(btn=>btn.addEventListener('click',()=>{if(!cta.disabled)pick(btn.dataset.channel)}));

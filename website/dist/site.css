@@ -206,3 +206,18 @@ nav a[aria-current=page]{font-weight:600;box-shadow:0 2px #95b734}
 @media(max-width:560px){.hiring:before{opacity:.26}.hiring .kicker{margin-bottom:15px}.intro-band h1{font-size:clamp(37px,10vw,50px)}.intro-band .lede{font-size:16px;margin-top:16px}.hero h1{font-size:12.6vw}.intro-band .container{padding-block:40px}.role-tabs button{font-size:13px;padding:8px 12px}.cards{grid-template-columns:1fr;gap:10px}.connector{display:grid;grid-template-columns:40px 1fr;gap:0 15px;padding:18px 14px}.connector img{grid-row:1/3;margin:0;width:35px;height:35px}.connector h3,.connector p{grid-column:2}.connector h3{font-size:17px}.connector p{margin-top:5px}.results-heading{margin-bottom:18px}.results-heading p{font-size:13px}.catalog aside,.catalog>div{min-width:0}.demo .invoice small{font-size:10.5px}.demo .invoice{gap:7px}.searchbox{margin-top:22px}.searchbox input{height:48px}.opening span{font-size:13px}.notes{gap:22px}.notes h3{font-size:22px}.notes p{font-size:16px}}
 
 .local.problem{color:#a3341f;font-size:13px}.try .btn:disabled{opacity:.7;cursor:default}
+
+.tag-line{font-size:13px;font-weight:600;color:#55687c;letter-spacing:-.005em}
+#try h2{display:block;font-size:29px;line-height:1.1;margin:5px 0 14px;text-wrap:balance}.tag-line span{font-weight:400}#try h2 em{font-style:normal;color:inherit;white-space:nowrap}
+#try .invoice{padding:11px 14px}.invoice .sum{display:flex;align-items:center;justify-content:space-between;flex:1;font-size:12px;color:#55687c}
+.invoice .sum span{display:block}.invoice .sum b{display:block;margin:1px 0 0;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}.invoice .sum i{font-style:normal;font-size:17px;color:#7b8a9b}
+.invoice .gap,.invoice .gap b{color:#a3341f}
+.plan{list-style:none;margin:9px 0 0;padding:0}.plan li{position:relative;display:flex;gap:11px;padding-bottom:11px;font-size:15px;line-height:1.4;color:#46566a}.plan li:last-child{padding-bottom:0}
+.plan li:not(:last-child):before{content:"";position:absolute;left:11px;top:23px;bottom:0;width:1px;background:#cfd8e1}
+.plan i{flex:none;width:23px;height:23px;border-radius:50%;border:1px solid #c3ced9;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#55687c}
+.plan .done i{background:var(--navy);border-color:var(--navy);color:var(--lime)}.plan .done svg{width:12px;height:12px}.plan .now i{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.plan strong,.turn .intro strong{font-weight:600;color:var(--navy)}
+#try .invoice+.tag-line{margin-top:18px}
+.turn{margin:17px -32px 0;padding:16px 32px 0;border-top:1px solid #e3e8ee}.turn .intro{margin:0 0 11px}.turn .modes{margin-top:0}.turn input{margin:10px 0 8px}.turn .local{margin-top:10px}
+@media(max-width:1120px){.turn{margin-inline:-24px;padding-inline:24px}#try h2{font-size:26px}}
+@media(max-width:560px){.turn{margin-inline:-17px;padding-inline:17px}#try h2{font-size:25px}.plan li{font-size:14px}.invoice .sum b{font-size:15px}}
