@@ -232,3 +232,4 @@ nav a[aria-current=page]{font-weight:600;box-shadow:0 2px #95b734}
 .trail-foot{margin-top:18px}.trail-foot .btn{width:100%;min-height:47px}.trail-foot p{margin-top:11px;text-align:center;font-size:13px;color:#617185}
 @media(max-width:1120px){#stage{padding:24px 26px}#interactive .demotop{padding-inline:22px}}
 @media(max-width:560px){#stage{padding:22px 20px}#interactive .demotop{padding-inline:16px}#stage h3{font-size:24px}.trail strong{font-size:14.5px}}
+.local:empty{margin:0}

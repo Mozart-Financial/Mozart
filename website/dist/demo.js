@@ -61,13 +61,11 @@ const cta=select('#demo-form button');
 const wording={
   tel:{label:'US or Canadian phone number',hint:'Phone number',cta:'Call me',busy:'Calling…',
     step:'phone',
-    notice:'By choosing “Call me”, you agree to one automated, recorded AI call. Our team may follow up.',
     contact:'We’ve already called this number for a demo. Try again another day, or try email.',
     off:'Demo calls are paused right now. Try email, or book a demo.',
     unknown:'We couldn’t confirm the call. If your phone doesn’t ring in the next minute, try email.'},
   email:{label:'Email address',hint:'Email address',cta:'Email me',busy:'Sending…',
     step:'mail',
-    notice:'One demo email. Our team may follow up.',
     contact:'We’ve already emailed this address a demo. Check your inbox or spam folder.',
     off:'Demo emails are paused right now. Please book a demo instead.',
     unknown:'We couldn’t confirm the email. Check your inbox in a minute before trying again.'}
@@ -88,7 +86,7 @@ function pick(channel) {
   contact.placeholder=words.hint;
   select('#cta').textContent=words.cta;
   select('#step').setAttribute('href','#'+words.step);
-  notice(words.notice);
+  notice('');
 }
 channels.forEach(btn=>btn.addEventListener('click',()=>{if(!cta.disabled)pick(btn.dataset.channel)}));
 let watching=0;
@@ -106,7 +104,7 @@ function panel(id){
 }
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>panel('try')));
 for(const id of ['inspect','open-claim'])select('#'+id).addEventListener('click',()=>panel('interactive'));
-contact.addEventListener('input',()=>{contact.setCustomValidity('');notice(wording[contact.type].notice)});
+contact.addEventListener('input',()=>{contact.setCustomValidity('');notice('')});
 const stages={
   ringing:['Calling you now','Pick up the call from <strong>(646) 914-9341</strong>. Mozart will ask why Atlas Market paid $1,840 less than the invoice, and when the balance is coming.'],
   talking:['You’re on with Mozart','You’re the buyer at Atlas Market. Make up a reason for the $1,840 and a date you’ll pay the rest.'],
