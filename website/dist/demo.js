@@ -73,17 +73,15 @@ const contact=select('#contact');
 const channels=document.querySelectorAll('[data-channel]');
 const cta=select('#demo-form button');
 const wording={
-  tel:{label:'Phone number',hint:'US or Canadian phone number',cta:'Call me',busy:'Calling…',
-    step:'<strong>Calls the buyer</strong> to ask why, once you approve.',
-    intro:'<strong>Try step 2.</strong> You play the buyer, and Mozart calls you.',
-    notice:'By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.',
+  tel:{label:'US or Canadian phone number',hint:'Phone number',cta:'Call me',busy:'Calling…',
+    step:'Calls the buyer',
+    notice:'By choosing “Call me”, you agree to one automated, recorded AI call. Our team may follow up.',
     contact:'We’ve already called this number for a demo. Try again another day, or try email.',
     off:'Demo calls are paused right now. Try email, or book a demo.',
     unknown:'We couldn’t confirm the call. If your phone doesn’t ring in the next minute, try email.'},
-  email:{label:'Email address',hint:'Your email address',cta:'Email me',busy:'Sending…',
-    step:'<strong>Emails the buyer</strong> to ask why, once you approve.',
-    intro:'<strong>Try step 2.</strong> You play the buyer, and Mozart emails you.',
-    notice:'One demo email, sent once. No mailing list.',
+  email:{label:'Email address',hint:'Email address',cta:'Email me',busy:'Sending…',
+    step:'Emails the buyer',
+    notice:'One demo email. Our team may follow up.',
     contact:'We’ve already emailed this address a demo. Check your inbox or spam folder.',
     off:'Demo emails are paused right now. Please book a demo instead.',
     unknown:'We couldn’t confirm the email. Check your inbox in a minute before trying again.'}
@@ -103,8 +101,7 @@ function pick(channel) {
   contact.setAttribute('aria-label',words.label);
   contact.placeholder=words.hint;
   select('#cta').textContent=words.cta;
-  select('#step').innerHTML=words.step;
-  select('#intro').innerHTML=words.intro;
+  select('#step').textContent=words.step;
   notice(words.notice);
 }
 channels.forEach(btn=>btn.addEventListener('click',()=>{if(!cta.disabled)pick(btn.dataset.channel)}));

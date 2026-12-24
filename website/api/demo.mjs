@@ -2,8 +2,8 @@
  * The homepage's "Email me" and "Call me". POST sends one fixed demo email or
  * places one fixed demo call; GET says how a call is going. Nothing a visitor
  * types reaches the email or the call: only where it goes. Without its keys, or
- * when the limits cannot be checked, nothing is sent. Logs never hold a number
- * or an address.
+ * when the limits cannot be checked, nothing is sent. Who asked is kept in
+ * website_leads for the team to follow up; logs never hold a number or address.
  */
 import { createClient } from '@supabase/supabase-js';
 import { createHmac } from 'node:crypto';
@@ -61,7 +61,7 @@ export const EMAIL = {
     'We received $9,200 against invoice #1937 for $11,040. Could you explain the $1,840 difference and confirm when you’ll pay the balance?',
     'Thanks,\nMozart',
   ],
-  note: 'This is the demo you asked for on trymozart.ai. You’re playing the buyer. The invoice is made up and no payment is due. If you didn’t ask for this, you can ignore it. We won’t email you again unless someone asks on our site.',
+  note: 'This is the demo you asked for on trymozart.ai. You’re playing the buyer. The invoice is made up and no payment is due. If you didn’t ask for this, you can ignore it. If you’d rather not hear from us again, reply and say so.',
 };
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -105,6 +105,7 @@ export function storeFrom(env) {
   const orThrow = ({ data, error }) => { if (error) throw new Error(`store ${error.code || 'unreachable'}`); return data; };
   return {
     claim: async args => orThrow(await db.rpc('claim_website_demo', args)),
+    lead: async (p_channel, p_contact) => orThrow(await db.rpc('log_website_lead', { p_channel, p_contact })),
     release: async id => orThrow(await table().delete().eq('id', id)),
     placed: async (id, provider_id) => orThrow(await table().update({ provider_id }).eq('id', id)),
     call: async id => orThrow(await table().select('provider_id, created_at').eq('id', id).eq('channel', 'phone').maybeSingle()),
@@ -166,6 +167,8 @@ export async function request(req, deps) {
     console.error(`[demo] ${channel} not sent, limits not checked: ${error.message}`);
     return json({ error: 'off' }, 503);
   }
+  // A visitor past the day's limit is not logged, so nobody can fill the list with other people's numbers.
+  if (claim.refused !== 'visitor') await deps.store.lead(channel, to).catch(error => console.error(`[demo] ${channel} lead not kept: ${error.message}`));
   if (claim.refused) return json({ error: claim.refused }, 429);
 
   const { id } = claim;

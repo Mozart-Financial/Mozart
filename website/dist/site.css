@@ -207,17 +207,17 @@ nav a[aria-current=page]{font-weight:600;box-shadow:0 2px #95b734}
 
 .local.problem{color:#a3341f;font-size:13px}.try .btn:disabled{opacity:.7;cursor:default}
 
-.tag-line{font-size:13px;font-weight:600;color:#55687c;letter-spacing:-.005em}
-#try h2{display:block;font-size:29px;line-height:1.1;margin:5px 0 14px;text-wrap:balance}.tag-line span{font-weight:400}#try h2 em{font-style:normal;color:inherit;white-space:nowrap}
-#try .invoice{padding:11px 14px}.invoice .sum{display:flex;align-items:center;justify-content:space-between;flex:1;font-size:12px;color:#55687c}
-.invoice .sum span{display:block}.invoice .sum b{display:block;margin:1px 0 0;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}.invoice .sum i{font-style:normal;font-size:17px;color:#7b8a9b}
-.invoice .gap,.invoice .gap b{color:#a3341f}
-.plan{list-style:none;margin:9px 0 0;padding:0}.plan li{position:relative;display:flex;gap:11px;padding-bottom:11px;font-size:15px;line-height:1.4;color:#46566a}.plan li:last-child{padding-bottom:0}
-.plan li:not(:last-child):before{content:"";position:absolute;left:11px;top:23px;bottom:0;width:1px;background:#cfd8e1}
-.plan i{flex:none;width:23px;height:23px;border-radius:50%;border:1px solid #c3ced9;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#55687c}
-.plan .done i{background:var(--navy);border-color:var(--navy);color:var(--lime)}.plan .done svg{width:12px;height:12px}.plan .now i{background:var(--lime);border-color:var(--lime);color:var(--navy)}
-.plan strong,.turn .intro strong{font-weight:600;color:var(--navy)}
-#try .invoice+.tag-line{margin-top:18px}
-.turn{margin:17px -32px 0;padding:16px 32px 0;border-top:1px solid #e3e8ee}.turn .intro{margin:0 0 11px}.turn .modes{margin-top:0}.turn input{margin:10px 0 8px}.turn .local{margin-top:10px}
-@media(max-width:1120px){.turn{margin-inline:-24px;padding-inline:24px}#try h2{font-size:26px}}
-@media(max-width:560px){.turn{margin-inline:-17px;padding-inline:17px}#try h2{font-size:25px}.plan li{font-size:14px}.invoice .sum b{font-size:15px}}
+#try{padding:34px 36px 28px}
+.tag-line{font-size:13px;color:#617185}
+#try h2{display:block;font-size:30px;line-height:1.1;margin:6px 0 24px;text-wrap:balance}#try h2 em{font-style:normal;color:inherit;white-space:nowrap}
+.sum{width:100%;display:grid;grid-template-columns:repeat(3,1fr);text-align:left;font-size:13px;color:#617185;border-radius:6px}
+.sum b{display:block;margin-top:2px;font-size:22px;font-weight:500;letter-spacing:-.035em;color:var(--navy)}.sum .gap,.sum .gap b{color:#a3341f}.sum:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.plan{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;color:#46566a}
+.plan li{position:relative;display:grid;gap:8px;align-content:start}.plan li:not(:last-child):before{content:"";position:absolute;left:31px;right:8px;top:11px;height:1px;background:#cfd8e1}
+.plan i{width:23px;height:23px;border-radius:50%;border:1px solid #c3ced9;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#55687c}
+.plan .done i{background:var(--navy);border-color:var(--navy);color:var(--lime)}.plan .done svg{width:12px;height:12px}.plan .now{font-weight:600;color:var(--navy)}.plan .now i{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.turn{margin:28px -36px 0;padding:22px 36px 0;border-top:1px solid #e3e8ee}
+.turn-top{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600}.turn .modes{margin:0;padding:3px}.turn .modes button{min-height:30px;padding:0 14px;font-size:13px}
+.turn form{display:flex;gap:8px;margin-top:14px}.turn input{margin:0;flex:1;min-width:0}.turn .btn{width:auto;flex:none;min-width:104px}.turn .local{margin-top:12px;text-align:left}
+@media(max-width:1120px){#try{padding:26px 26px 22px}.turn{margin-inline:-26px;padding-inline:26px}#try h2{font-size:27px}}
+@media(max-width:560px){#try{padding:24px 20px 20px}.turn{margin-inline:-20px;padding-inline:20px}#try h2{font-size:26px;margin-bottom:20px}.sum b{font-size:19px}.plan{font-size:13px}.turn .btn{min-width:92px;padding-inline:14px}.turn-top{font-size:15px}.turn .modes button{padding:0 11px}}

@@ -10,13 +10,14 @@ let logged = [];
 test.beforeEach(() => { logged = []; console.error = console.log = (...a) => logged.push(a.join(' ')); });
 test.afterEach(() => { console.error = quiet; console.log = quietLog; });
 
-function world({ claim = { id: ID }, answers = [{ status: 201, body: { call_id: 'call_1' } }], row } = {}) {
-  const seen = { sent: [], released: [], placed: [], claims: [] };
+function world({ claim = { id: ID }, answers = [{ status: 201, body: { call_id: 'call_1' } }], row, leadFails } = {}) {
+  const seen = { sent: [], released: [], placed: [], claims: [], leads: [] };
   return {
     seen,
     env,
     store: {
       claim: async a => { seen.claims.push(a); if (claim instanceof Error) throw claim; return claim; },
+      lead: async (...a) => { if (leadFails) throw new Error('lead store down'); seen.leads.push(a); },
       release: async id => { seen.released.push(id); },
       placed: async (...a) => { seen.placed.push(a); },
       call: async () => row ?? null,
@@ -98,7 +99,19 @@ test('a refused send gives the place back; an unanswered one keeps it', async ()
   assert.equal(lost.seen.sent[0].body.idempotency_key, lost.seen.sent[1].body.idempotency_key);
 });
 
-test('the store and the logs never hold the number or address', async () => {
+test('who asked is kept for follow-up, except past the visitor limit, and never stops the demo', async () => {
+  const w = world();
+  await request(post({ channel: 'phone', contact: PHONE }), w);
+  assert.deepEqual(w.seen.leads, [['phone', '+14157364821']]);
+  for (const [refused, kept] of [['contact', 1], ['full', 1], ['visitor', 0]]) {
+    const no = world({ claim: { refused } });
+    await request(post({ channel: 'email', contact: 'dana@example.com' }), no);
+    assert.equal(no.seen.leads.length, kept, refused);
+  }
+  assert.equal((await request(post({ channel: 'phone', contact: PHONE }), world({ leadFails: true }))).status, 200);
+});
+
+test('the limits and the logs never hold the number or address', async () => {
   const w = world();
   await request(post({ channel: 'phone', contact: PHONE }), w);
   await request(post({ channel: 'phone', contact: PHONE }), world({ answers: [{ status: 400 }] }));

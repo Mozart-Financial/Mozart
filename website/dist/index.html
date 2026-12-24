@@ -49,31 +49,30 @@
   <section class="example" aria-label="Try Mozart on a sample invoice">
     <div class="demo">
       <div class="try" id="try">
-        <p class="tag-line">The problem <span>· Sample invoice #1937</span></p>
+        <p class="tag-line">Sample invoice</p>
         <h2>A retailer paid <em>$1,840</em> too little</h2>
-        <button class="invoice" id="inspect" aria-label="Review the short payment on sample invoice 1937">
-          <span class="s-icon"><svg aria-hidden="true"><use href="#file"/></svg></span>
-          <span class="sum"><span>Billed<b>$11,040</b></span><i>−</i><span>Paid<b>$9,200</b></span><i>=</i><span class="gap">Missing<b>$1,840</b></span></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg>
+        <button class="sum" id="inspect" aria-label="Review the short payment on the sample invoice: $11,040 billed, $9,200 paid, $1,840 missing">
+          <span>Billed<b>$11,040</b></span><span>Paid<b>$9,200</b></span><span class="gap">Missing<b>$1,840</b></span>
         </button>
-        <p class="tag-line">What Mozart does</p>
-        <ol class="plan">
-          <li class="done"><i><svg aria-hidden="true"><use href="#tick"/></svg></i><p><strong>Spots the gap</strong> by matching the payment to the invoice.</p></li>
-          <li class="now"><i>2</i><p id="step"><strong>Calls the buyer</strong> to ask why, once you approve.</p></li>
-          <li><i>3</i><p><strong>Follows up</strong> until the $1,840 is settled.</p></li>
+        <ol class="plan" aria-label="What Mozart does">
+          <li class="done"><i><svg aria-hidden="true"><use href="#tick"/></svg></i>Finds it</li>
+          <li class="now"><i>2</i><span id="step">Calls the buyer</span></li>
+          <li><i>3</i>Follows up</li>
         </ol>
         <div class="turn">
-        <p class="intro" id="intro"><strong>Try step 2.</strong> You play the buyer, and Mozart calls you.</p>
-        <div class="modes" role="group" aria-label="Choose how to hear from Mozart">
-          <button data-channel="tel" aria-pressed="true"><svg aria-hidden="true"><use href="#phone"/></svg>Call me</button>
-          <button data-channel="email" aria-pressed="false"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</button>
-        </div>
-        <form id="demo-form" autocomplete="off">
-          <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <input id="contact" type="tel" aria-label="Phone number" aria-describedby="notice" placeholder="US or Canadian phone number" maxlength="26" required>
-          <button class="btn lime" type="submit"><span id="cta">Call me</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </form>
-        <p class="local" id="notice" aria-live="polite">By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.</p>
+          <div class="turn-top">
+            <p>You play the buyer</p>
+            <div class="modes" role="group" aria-label="Choose how to hear from Mozart">
+              <button data-channel="tel" aria-pressed="true">Call</button>
+              <button data-channel="email" aria-pressed="false">Email</button>
+            </div>
+          </div>
+          <form id="demo-form" autocomplete="off">
+            <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <input id="contact" type="tel" aria-label="US or Canadian phone number" aria-describedby="notice" placeholder="Phone number" maxlength="26" required>
+            <button class="btn lime" type="submit"><span id="cta">Call me</span></button>
+          </form>
+          <p class="local" id="notice" aria-live="polite">By choosing “Call me”, you agree to one automated, recorded AI call. Our team may follow up.</p>
         </div>
       </div>
       <div class="try" id="result" tabindex="-1" hidden>
