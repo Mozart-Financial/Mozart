@@ -71,49 +71,118 @@ document.querySelectorAll('[data-tour]').forEach(el=>el.addEventListener('click'
 tour('inbox');
 const contact=select('#contact');
 const channels=document.querySelectorAll('[data-channel]');
+const cta=select('#demo-form button');
+const wording={
+  tel:{label:'Phone number',hint:'US or Canadian phone number',cta:'Call me',busy:'Calling…',
+    intro:'You’re the buyer. Mozart will call you about a $1,840 short payment on a sample invoice.',
+    notice:'By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.',
+    contact:'We’ve already called this number for a demo. Try again another day, or try email.',
+    off:'Demo calls are paused right now. Try email, or book a demo.',
+    unknown:'We couldn’t confirm the call. If your phone doesn’t ring in the next minute, try email.'},
+  email:{label:'Email address',hint:'Your email address',cta:'Email me',busy:'Sending…',
+    intro:'You’re the buyer. Mozart will email you about a $1,840 short payment on a sample invoice.',
+    notice:'One demo email, sent once. No mailing list.',
+    contact:'We’ve already emailed this address a demo. Check your inbox or spam folder.',
+    off:'Demo emails are paused right now. Please book a demo instead.',
+    unknown:'We couldn’t confirm the email. Check your inbox in a minute before trying again.'}
+};
+const visitorLimit='You’ve reached today’s limit for demos. Try again tomorrow, or book a demo.';
+function notice(text,problem=false){
+  select('#notice').textContent=text;
+  select('#notice').classList.toggle('problem',problem);
+}
 function pick(channel) {
-  const phone=channel==='tel';
+  const phone=channel==='tel', words=wording[channel];
   channels.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.channel===channel));
   contact.value='';
   contact.type=channel;
   contact.maxLength=phone?26:254;
   contact.setCustomValidity('');
-  contact.setAttribute('aria-label',phone?'Phone number':'Email address');
-  contact.placeholder=phone?'US or Canadian phone number':'Your email address';
-  select('#cta').textContent=phone?'Preview Mozart’s call':'Preview Mozart’s email';
-  select('#intro').textContent=phone?'Play the buyer. Mozart’s AI agent will call about the $1,840 short payment. Calls are recorded and transcribed.':'You’re the buyer. Choose email or phone to see how Mozart follows up on a $1,840 short payment.';
+  contact.setAttribute('aria-label',words.label);
+  contact.placeholder=words.hint;
+  select('#cta').textContent=words.cta;
+  select('#intro').textContent=words.intro;
+  notice(words.notice);
 }
-channels.forEach(btn=>btn.addEventListener('click',()=>pick(btn.dataset.channel)));
+channels.forEach(btn=>btn.addEventListener('click',()=>{if(!cta.disabled)pick(btn.dataset.channel)}));
+let watching=0;
 function panel(id){
+  if(id!=='result')watching++;
   ['try','interactive','result'].forEach(name=>{select('#'+name).hidden=id!==name});
   if(id==='interactive'){ contact.value='';select('#recipient').textContent='';show('review') }
   if(id==='result')select('#result').focus({preventScroll:true});
   if(id==='try'){
     select('#recipient').textContent='';
-    contact.value='';
+    pick(contact.type);
     select('[aria-pressed=true][data-channel]').focus({preventScroll:true});
   }
   if(select('.example').getBoundingClientRect().top<0)select('.example').scrollIntoView({block:'start'});
 }
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>panel('try')));
 for(const id of ['inspect','open-claim'])select('#'+id).addEventListener('click',()=>panel('interactive'));
-contact.addEventListener('input',()=>contact.setCustomValidity(''));
-select('#demo-form').addEventListener('submit',e=>{
+contact.addEventListener('input',()=>{contact.setCustomValidity('');notice(wording[contact.type].notice)});
+const stages={
+  ringing:['Calling you now','Pick up the call from <strong>(646) 914-9341</strong>. Mozart will ask why Atlas Market paid $1,840 less than the invoice, and when the balance is coming.'],
+  talking:['You’re on with Mozart','You’re the buyer at Atlas Market. Make up a reason for the $1,840 and a date you’ll pay the rest.'],
+  done:['Thanks for taking the call','In a real case, Mozart saves the answer with the invoice and checks for the payment on the date you gave.'],
+  missed:['We couldn’t reach you','The call didn’t connect. You can go back and try once more, or try email.'],
+  lost:['Your call is on its way','Pick up the call from <strong>(646) 914-9341</strong>.']
+};
+function callStage(stage){
+  const [title,body]=stages[stage];
+  if(select('#response-title').textContent===title)return;
+  select('#response-title').textContent=title;
+  select('#body-copy').innerHTML='<p>'+body+'</p>';
+}
+async function watchCall(id){
+  const mine=++watching;
+  let misses=0;
+  for(let i=0;i<200;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    if(mine!==watching)return;
+    let stage;
+    try{
+      const response=await fetch('/api/demo?id='+encodeURIComponent(id));
+      if(response.ok)stage=(await response.json()).stage;
+    }catch{}
+    if(mine!==watching)return;
+    if(stages[stage]){misses=0;callStage(stage)}
+    else if(++misses===5)return callStage('lost');
+    if(stage==='done'||stage==='missed')return;
+  }
+}
+select('#demo-form').addEventListener('submit',async e=>{
   e.preventDefault();
-  const phone=contact.type==='tel';
+  if(cta.disabled)return;
+  const channel=contact.type, phone=channel==='tel', words=wording[channel];
   const value=contact.value.trim();
   const digits=value.replace(/\D/g,'').replace(/^1/,'');
-  if(phone&&(!/^[+]?[0-9() .-]+$/.test(value)||!/^[2-9][0-9]{2}[2-9][0-9]{6}$/.test(digits)||/^(.11|900|.{3}(.11|976))/.test(digits))){
-    contact.setCustomValidity('Enter a 10-digit US or Canadian phone number.');
+  const invalid=()=>{
+    contact.setCustomValidity(phone?'Enter a 10-digit US or Canadian phone number.':'Enter a valid email address.');
     contact.reportValidity();
-    return;
+  };
+  if(phone&&(!/^[+]?[0-9() .-]+$/.test(value)||!/^[2-9][0-9]{2}[2-9][0-9]{6}$/.test(digits)||/^(.11|900|.{3}(.11|976))/.test(digits)))return invalid();
+  cta.disabled=contact.readOnly=true;
+  select('#cta').textContent=words.busy;
+  let error='unknown', id;
+  try{
+    const response=await fetch('/api/demo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({channel:phone?'phone':'email',contact:value,website:select('#website').value})});
+    const answer=await response.json();
+    error=answer.error;
+    id=answer.id;
+  }catch{}
+  cta.disabled=contact.readOnly=false;
+  select('#cta').textContent=words.cta;
+  if(select('#try').hidden)return;
+  if(error==='invalid')return invalid();
+  if(!id)return notice(error==='visitor'?visitorLimit:words[error==='full'?'off':error]||words.unknown,true);
+  select('#recipient').textContent=phone?'To ••• '+digits.slice(-4):'To '+value[0]+'•••@'+value.split('@').pop();
+  if(phone)callStage('ringing');
+  else{
+    select('#response-title').textContent='Check your inbox';
+    select('#body-copy').innerHTML='<p><strong>Mozart demo: $1,840 short payment on invoice #1937</strong></p><p>We received $9,200 against invoice #1937 for $11,040. Could you explain the $1,840 difference and confirm when you’ll pay the balance?</p>';
   }
-  select('#response-title').textContent=phone?'Sample call transcript':'Sample email';
-  select('#recipient').textContent=phone?'One automated call to ••• '+value.replace(/\D/g,'').slice(-4):'To '+value[0]+'•••@'+value.split('@').pop();
-  select('#body-copy').innerHTML=phone?
-    '<p>“Hi, I’m Mozart’s AI assistant. This demo call is recorded and transcribed. Is it okay to continue?”</p><p class="muted">If you agree, Mozart asks</p><p>“In this example, Atlas Market paid $9,200 against invoice 1937 for $11,040. What caused the $1,840 short payment? When can we expect the balance?”</p><p class="muted">This is a fictional invoice. No payment is due.</p>':
-    '<p><strong>Mozart demo · $1,840 short payment on invoice #1937</strong></p><p>Hi Atlas Market team,</p><p>We received $9,200 against invoice #1937 for $11,040. Could you explain the $1,840 difference and confirm when you’ll pay the balance?</p><p>Thanks,<br>Mozart</p><p class="muted">This is the demo you requested. The invoice is fictional. No payment is due.</p>';
   contact.value='';
   panel('result');
+  if(phone)watchCall(id);
 });
-

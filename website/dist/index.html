@@ -46,11 +46,11 @@
     <p class="lede">Mozart checks bills and files claims for CPG accounting teams, then follows up with retailers, distributors and carriers until you get an answer.</p>
     <div class="actions"><a class="btn" href="https://calendly.com/trymozart/mozart-intro-call-clone" target="_blank" rel="noopener">Book a demo <svg aria-hidden="true"><use href="#up"/></svg></a><a class="inline" href="#platform">See how it works <svg aria-hidden="true"><use href="#down"/></svg></a></div>
   </div>
-  <section class="example" aria-label="Interactive sample invoice. All actions are simulated.">
+  <section class="example" aria-label="Try Mozart on a sample invoice">
     <div class="demo">
       <div class="try" id="try">
         <h2><span class="spark"><svg aria-hidden="true"><use href="#star"/></svg></span>See it in action</h2>
-        <p class="intro" id="intro">You’re the buyer. Choose email or phone to see how Mozart follows up on a $1,840 short payment.</p>
+        <p class="intro" id="intro">You’re the buyer. Mozart will email you about a $1,840 short payment on a sample invoice.</p>
         <button class="invoice" id="inspect" aria-label="Review the short payment on sample invoice 1937">
           <span class="s-icon"><svg aria-hidden="true"><use href="#file"/></svg></span>
           <span><strong>Sample invoice #1937</strong><small>$11,040 billed · $9,200 paid</small></span>
@@ -61,17 +61,18 @@
           <button data-channel="tel" aria-pressed="false"><svg aria-hidden="true"><use href="#phone"/></svg>Call me</button>
         </div>
         <form id="demo-form" autocomplete="off">
+          <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <input id="contact" type="email" aria-label="Email address" aria-describedby="notice" placeholder="Your email address" maxlength="254" required>
-          <button class="btn lime" type="submit"><span id="cta">Preview Mozart’s email</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="btn lime" type="submit"><span id="cta">Email me</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </form>
-        <p class="local" id="notice">Preview only. No email or call will be sent.</p>
+        <p class="local" id="notice" aria-live="polite">One demo email, sent once. No mailing list.</p>
       </div>
       <div class="try" id="result" tabindex="-1" hidden>
         <button class="back" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back</button>
-        <h2 id="response-title"></h2>
+        <h2 id="response-title" aria-live="polite"></h2>
         <div class="message"><p class="muted" id="recipient"></p><div id="body-copy"></div></div>
         <button class="btn lime" id="open-claim">Review the short payment <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <p class="local">Local simulation. No email or call was sent.</p>
+        <p class="local">This is a sample invoice. No payment is due.</p>
       </div>
       <div id="interactive" hidden>
       <div class="demotop"><div class="line"><svg aria-hidden="true"><use href="#inbox"/></svg> Inbox <span>/</span> Payment review</div><small>Interactive sample</small></div>
