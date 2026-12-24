@@ -221,3 +221,14 @@ nav a[aria-current=page]{font-weight:600;box-shadow:0 2px #95b734}
 .turn form{display:flex;gap:8px;margin-top:14px}.turn input{margin:0;flex:1;min-width:0}.turn .btn{width:auto;flex:none;min-width:104px}.turn .local{margin-top:12px;text-align:left}
 @media(max-width:1120px){#try{padding:26px 26px 22px}.turn{margin-inline:-26px;padding-inline:26px}#try h2{font-size:27px}}
 @media(max-width:560px){#try{padding:24px 20px 20px}.turn{margin-inline:-20px;padding-inline:20px}#try h2{font-size:26px;margin-bottom:20px}.sum b{font-size:19px}.plan{font-size:12.5px;gap:8px}.turn .btn{min-width:92px;padding-inline:14px}.turn-top{font-size:15px}.turn .modes button{padding:0 11px}}
+#interactive .demotop{padding:14px 28px}#interactive .back{margin:0}
+#stage{min-height:0;padding:28px 36px 30px;display:block}#stage h3{font-size:27px;line-height:1.12;letter-spacing:-.045em;font-weight:600;margin:0 0 16px}
+.trail{list-style:none;margin:0;padding:0}.trail li{position:relative}.trail li:not(:last-child):before{content:"";position:absolute;left:17px;top:48px;bottom:-8px;width:1px;background:#cfd8e1}
+.trail button{display:flex;align-items:center;gap:13px;width:100%;padding:9px 0;text-align:left}.trail i{flex:none;width:35px;height:35px;border-radius:50%;background:#edf1f5;color:var(--navy);display:grid;place-items:center;font-style:normal}.trail i svg{width:16px;height:16px}
+.trail .qb{width:21px;height:21px;border-radius:50%;background:#2ca01c;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;letter-spacing:-.05em}
+.trail span{flex:1;min-width:0}.trail small{display:block;font-size:12.5px;color:#617185}.trail strong{display:block;font-size:15.5px;font-weight:500;line-height:1.3;color:var(--navy)}.trail button:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.trail em{flex:none;width:20px;height:20px;display:grid;place-items:center;color:#3f7d20}.trail em svg{width:15px;height:15px}.trail .open i{background:var(--lime)}.trail .open em:after{content:"";width:8px;height:8px;border-radius:50%;background:#c98a2b}
+.trail p{margin:-2px 0 8px 48px;font-size:14px;line-height:1.45;color:#55687c}.trail p strong{display:inline;font-size:inherit;font-weight:600}
+.trail-foot{margin-top:18px}.trail-foot .btn{width:100%;min-height:47px}.trail-foot p{margin-top:11px;text-align:center;font-size:13px;color:#617185}
+@media(max-width:1120px){#stage{padding:24px 26px}#interactive .demotop{padding-inline:22px}}
+@media(max-width:560px){#stage{padding:22px 20px}#interactive .demotop{padding-inline:16px}#stage h3{font-size:24px}.trail strong{font-size:14.5px}}

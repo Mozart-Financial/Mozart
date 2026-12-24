@@ -3,51 +3,37 @@ const select = s => document.querySelector(s);
 const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const spark = '<span class="spark">'+icon('star')+'</span>';
 const stage = select('#stage');
-const back = '<button class="back" data-do="review">'+icon('back')+' Back to review</button>';
-const action = (to, label) => '<button class="btn lime" data-do="'+to+'">'+label+icon('arrow')+'</button>';
-const ask = '<button class="ask" data-do="amount">'+spark+' Ask Mozart</button>';
-const questions = {
-  amount:['How did you get $1,840?', 'Invoice #1937 was for $11,040. The payment advice shows $9,200 paid. That leaves <strong>$1,840</strong> unexplained.'],
-  approval:['Why ask me?', 'Your team reviews payment requests over $1,250. This one is $1,840, so I need your approval to contact Atlas Market.'],
-  next:['When will you follow up?', 'If Atlas Market hasn’t replied after five business days, I’ll prepare a reminder for you to review.']
-};
-const documents = {
-  invoice:['Invoice #1937', 'Valley Foods', 'Cases shipped', '48', 'Price per case', '$230.00', 'Invoice total', '$11,040.00'],
-  receipt:['Payment advice', 'Atlas Market', 'Invoice total', '$11,040.00', 'Payment received', '$9,200.00', 'Short payment', '$1,840.00']
-};
-function show(page, initial=false){
-  let content;
-  const closed=page==='record', sent=page==='sent';
-  const phase=closed?4:sent?2:1;
-  if (page in documents) {
-    const [title,company,a,b,c,d,e,f]=documents[page];
-    content=back+'<h3>'+title+'</h3><p class="muted">'+company+' · Invoice #1937</p>'+
-    '<div class="receipt"><div class="split">'+a+'<span>'+b+'</span></div><div class="split">'+c+'<span>'+d+'</span></div><strong class="split">'+e+'<span>'+f+'</span></strong></div>'+
-    '<div class="demofoot">'+ask+'<button data-do="'+(page==='invoice'?'receipt':'invoice')+'" class="soft">'+icon('file')+(page==='invoice'?'Payment advice':'Invoice')+'</button></div>';
-  } else if (page in questions) {
-    const [q,a]=questions[page];
-    content=back+'<h3 class="line">'+spark+' Ask Mozart</h3><div class="questions">'+Object.entries(questions).map(([k,v])=>'<button aria-pressed="'+(page===k)+'" class="soft" data-do="'+k+'">'+v[0]+'</button>').join('')+'</div><p class="reply" style="margin-top:0">'+a+'</p>';
-  } else {
-    content='<div class="split"><span class="ref">Invoice #1937</span>'+
-    (closed?'<span class="badge ok">Payment promised</span>':sent?'<span class="badge wait">Awaiting reply</span>':'<span class="badge">Needs approval</span>')+'</div>'+
-    '<h3>'+(closed?'Atlas confirmed the balance':sent?'Request sent to Atlas Market':'Short payment of $1,840')+'</h3>'+
-    '<div class="line org">'+icon('mail')+' Atlas Market'+(closed?' · Day 3':sent?' · Day 1':'')+'</div>';
-    if (sent) {
-      content+='<p class="reason">I asked Atlas Market what caused the <strong>$1,840 difference</strong> and when to expect the balance. I’ll match their reply to the invoice.</p><p class="reply">If there’s no answer in five business days, I’ll draft a follow-up for you to review.</p><div class="demofoot"><button class="back" data-do="review">Start over</button>'+action('record','See their reply')+'</div>';
-    } else if (closed) {
-      content+='<p class="reply">“We missed one line on invoice #1937. We’ll include the remaining $1,840 in Friday’s payment.”</p><p class="reason">I saved the reply with the invoice. I’ll check for the payment on Friday before closing this item.</p><div class="demofoot"><span class="muted">Sample complete</span>'+action('review','Try again')+'</div>';
-    } else {
-      content+='<p class="reason">Atlas Market paid <strong>$9,200</strong> on an $11,040 invoice. I’ve drafted a request for the reason and the payment date for the balance.</p>'+
-      '<div class="evidence"><button data-do="invoice">'+icon('file')+' Invoice #1937</button><button data-do="receipt">'+icon('file')+' Payment advice</button></div>'+
-      '<div class="demofoot">'+ask+action('sent','Approve &amp; send')+'</div>';
-    }
-  }
-  stage.innerHTML=content;
-  select('.progress').innerHTML=['Prepare','Approve','Follow up','Record'].map((label,i)=>'<span class="'+(i<phase?'done':i===phase?'active':'')+'"'+(i===phase?' aria-current="step"':'')+'><b>'+(i<phase?icon('tick'):i+1)+'</b>'+label+'</span>').join('<i></i>');
+const quickbooks={at:'QuickBooks',mark:'<b class="qb">qb</b>'};
+const trail=[
+  {...quickbooks, did:['Billed Atlas Market $11,040'], more:'Invoice #1937: 48 cases at $230.00.'},
+  {at:'Payment advice', mark:icon('file'), did:['Atlas Market paid $9,200'], more:'$11,040 − $9,200 = <strong>$1,840 short</strong>.'},
+  {at:'Retailer portal', mark:icon('portal'), did:['Dispute filled in, not sent','Dispute sent'], more:'Reason: short payment. Attached: invoice and payment advice.'},
+  {at:'Buyer', mark:icon('phone'), did:['','Called and emailed, waiting','“We’ll pay the $1,840 on Friday.”'], more:'Asked what caused the $1,840 and when it will be paid.'},
+  {...quickbooks, did:['','','Reply saved. Checking for payment Friday.'], more:'Mozart follows up again if the money doesn’t arrive.'}
+];
+// How many rows show, which one is still open, and the one thing to press.
+const phases=[
+  {title:'Mozart found $1,840 missing', shows:3, open:2, press:'Approve dispute', note:'Nothing is sent until you approve.'},
+  {title:'Dispute sent', shows:4, open:3, press:'See the reply', note:'Mozart follows up until there’s an answer.'},
+  {title:'Atlas Market will pay Friday', shows:5, open:-1, press:'Start over', note:'You approved once. Mozart did the rest.'}
+];
+function show(phase, initial=false){
+  const {title,shows,open,press,note}=phases[phase];
+  stage.innerHTML='<h3>'+title+'</h3><ol class="trail">'+trail.slice(0,shows).map(({at,mark,did,more},i)=>
+    '<li'+(i===open?' class="open"':'')+'><button aria-expanded="false"><i>'+mark+'</i><span><small>'+at+'</small><strong>'+did[Math.min(phase,did.length-1)]+'</strong></span>'+
+    '<em>'+(i===open?'':icon('tick'))+'</em></button><p hidden>'+more+'</p></li>').join('')+
+    '</ol><div class="trail-foot"><button class="btn lime" data-next="'+(phase+1)%phases.length+'">'+press+'</button><p>'+note+'</p></div>';
   if(!initial) stage.focus({preventScroll:true});
 }
-stage.addEventListener('click', e=>{const btn=e.target.closest('[data-do]');if(btn)show(btn.dataset.do)});
-show('review',true);
+stage.addEventListener('click', e=>{
+  const next=e.target.closest('[data-next]'), line=e.target.closest('.trail button');
+  if(next)return show(Number(next.dataset.next));
+  if(!line)return;
+  const more=line.nextElementSibling;
+  more.hidden=!more.hidden;
+  line.setAttribute('aria-expanded',!more.hidden);
+});
+show(0,true);
 const row=(symbol,name,note,amount='')=>'<div class="sample-row"><span class="s-icon">'+icon(symbol)+'</span><div><strong>'+name+'</strong><small>'+note+'</small></div><b>'+amount+'</b></div>';
 const sheet=(title,desc,rows,foot)=>'<div class="sheet"><h3>'+title+'</h3><p class="muted">'+desc+'</p>'+rows+'<div class="sheet-foot">'+spark+foot+'</div></div>';
 const views={
@@ -109,7 +95,7 @@ let watching=0;
 function panel(id){
   if(id!=='result')watching++;
   ['try','interactive','result'].forEach(name=>{select('#'+name).hidden=id!==name});
-  if(id==='interactive'){ contact.value='';select('#recipient').textContent='';show('review') }
+  if(id==='interactive'){ contact.value='';select('#recipient').textContent='';show(0) }
   if(id==='result')select('#result').focus({preventScroll:true});
   if(id==='try'){
     select('#recipient').textContent='';

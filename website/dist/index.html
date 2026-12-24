@@ -53,7 +53,7 @@
       <div class="try" id="try">
         <p class="tag-line">Sample invoice</p>
         <h2>A retailer paid <em>$1,840</em> short</h2>
-        <button class="sum" id="inspect" aria-label="Review the short payment on the sample invoice: $11,040 billed, $9,200 paid, $1,840 missing">
+        <button class="sum" id="inspect" aria-label="See how Mozart found the short payment: $11,040 billed, $9,200 paid, $1,840 missing">
           <span>Billed<b>$11,040</b></span><span>Paid<b>$9,200</b></span><span class="gap">Missing<b>$1,840</b></span>
         </button>
         <ol class="plan" aria-label="What Mozart does">
@@ -82,14 +82,12 @@
         <button class="back" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back</button>
         <h2 id="response-title" aria-live="polite"></h2>
         <div class="message"><p class="muted" id="recipient"></p><div id="body-copy"></div></div>
-        <button class="btn lime" id="open-claim">Review the short payment <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="btn lime" id="open-claim">See how Mozart found it <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <p class="local">This is a sample invoice. No payment is due.</p>
       </div>
       <div id="interactive" hidden>
-      <div class="demotop"><div class="line"><svg aria-hidden="true"><use href="#inbox"/></svg> Inbox <span>/</span> Payment review</div><small>Interactive sample</small></div>
-      <div id="stage" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
-      <div class="progress" aria-label="Claim progress"></div>
-      <button class="exit" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back to email or call</button></div>
+      <div class="demotop"><button class="back" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back</button><small>Sample</small></div>
+      <div id="stage" aria-live="polite" tabindex="-1"></div></div>
     </div>
   </section>
 </div></div>
