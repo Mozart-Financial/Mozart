@@ -50,22 +50,22 @@
     <div class="demo">
       <div class="try" id="try">
         <h2><span class="spark"><svg aria-hidden="true"><use href="#star"/></svg></span>See it in action</h2>
-        <p class="intro" id="intro">You’re the buyer. Mozart will email you about a $1,840 short payment on a sample invoice.</p>
+        <p class="intro" id="intro">You’re the buyer. Mozart will call you about a $1,840 short payment on a sample invoice.</p>
         <button class="invoice" id="inspect" aria-label="Review the short payment on sample invoice 1937">
           <span class="s-icon"><svg aria-hidden="true"><use href="#file"/></svg></span>
           <span><strong>Sample invoice #1937</strong><small>$11,040 billed · $9,200 paid</small></span>
           <b>$1,840</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg>
         </button>
         <div class="modes" role="group" aria-label="Choose how to hear from Mozart">
-          <button data-channel="email" aria-pressed="true"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</button>
-          <button data-channel="tel" aria-pressed="false"><svg aria-hidden="true"><use href="#phone"/></svg>Call me</button>
+          <button data-channel="tel" aria-pressed="true"><svg aria-hidden="true"><use href="#phone"/></svg>Call me</button>
+          <button data-channel="email" aria-pressed="false"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</button>
         </div>
         <form id="demo-form" autocomplete="off">
           <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <input id="contact" type="email" aria-label="Email address" aria-describedby="notice" placeholder="Your email address" maxlength="254" required>
-          <button class="btn lime" type="submit"><span id="cta">Email me</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <input id="contact" type="tel" aria-label="Phone number" aria-describedby="notice" placeholder="US or Canadian phone number" maxlength="26" required>
+          <button class="btn lime" type="submit"><span id="cta">Call me</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </form>
-        <p class="local" id="notice" aria-live="polite">One demo email, sent once. No mailing list.</p>
+        <p class="local" id="notice" aria-live="polite">By choosing “Call me”, you agree to one automated AI call to this number now. It’s recorded and transcribed.</p>
       </div>
       <div class="try" id="result" tabindex="-1" hidden>
         <button class="back" data-home><svg aria-hidden="true"><use href="#back"/></svg> Back</button>
