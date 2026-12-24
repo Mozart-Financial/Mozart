@@ -6,8 +6,8 @@ const stage = select('#stage');
 const quickbooks={at:'QuickBooks',mark:'<b class="qb">qb</b>'};
 const trail=[
   {...quickbooks, did:['Billed Atlas Market $11,040'], more:'Invoice #1937: 48 cases at $230.00.'},
-  {at:'Payment advice', mark:icon('file'), did:['Atlas Market paid $9,200'], more:'$11,040 − $9,200 = <strong>$1,840 short</strong>.'},
-  {at:'Retailer portal', mark:icon('portal'), did:['Dispute filled in, not sent','Dispute sent'], more:'Reason: short payment. Attached: invoice and payment advice.'},
+  {at:'Payment received', mark:icon('file'), did:['Atlas Market paid $9,200'], more:'$11,040 − $9,200 = <strong>$1,840 short</strong>.'},
+  {at:'Retailer portal', mark:icon('portal'), did:['Dispute filled in, not sent','Dispute sent'], more:'Reason: short payment. Attached: the invoice and payment record.'},
   {at:'Buyer', mark:icon('phone'), did:['','Called and emailed, waiting','“We’ll pay the $1,840 on Friday.”'], more:'Asked what caused the $1,840 and when it will be paid.'},
   {...quickbooks, did:['','','Reply saved. Checking for payment Friday.'], more:'Mozart follows up again if the money doesn’t arrive.'}
 ];
@@ -42,10 +42,10 @@ const views={
     row('file','Check a billing difference','Harbor Logistics · 2 extra pallets','$320')+
     row('mail','Review a follow-up','Valley Foods · Credit overdue','$675'),
     'Ask Mozart which items are due today.'),
-  processes:'<div class="flow">'+['Read the payment advice','Match the payment to the invoice','Ask for approval over $1,250','Ask about the balance and track the reply'].map((x,i)=>'<div class="step"><i>0'+(i+1)+'</i>'+x+'</div>').join('')+'<p class="line" style="justify-content:center">'+spark+' Ask Mozart to add a reminder.</p></div>',
+  processes:'<div class="flow">'+['Read the payment details','Match the payment to the invoice','Ask for approval over $1,250','Ask about the balance and track the reply'].map((x,i)=>'<div class="step"><i>0'+(i+1)+'</i>'+x+'</div>').join('')+'<p class="line" style="justify-content:center">'+spark+' Ask Mozart to add a reminder.</p></div>',
   knowledge:sheet('Atlas Market','Retailer · Accounts payable',
     row('mail','Accounts payable','payments@atlas.example')+
-    row('file','Payment questions','Include the invoice and payment advice.')+
+    row('file','Payment questions','Include the invoice and payment record.')+
     row('truck','Linked processes','Check a payment · Request a credit'),
     'Follow up after five business days.')
 };
