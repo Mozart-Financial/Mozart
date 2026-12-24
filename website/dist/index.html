@@ -25,6 +25,8 @@
 <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
 <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4c-1 0-2 1-2 2 1 9 8 16 17 17 1 0 2-1 2-2v-4l-5-2-2 2a14 14 0 0 1-6-6l2-2-2-5Z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h6a4 4 0 0 1 0 8h-4a2 2 0 0 0 0 4h6"/></symbol>
+<symbol id="portal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C13.6 9.6 14.4 10.4 24 12 14.4 13.6 13.6 14.4 12 24 10.4 14.4 9.6 13.6 0 12 9.6 10.4 10.4 9.6 12 0Z"/></symbol>
 </svg>
@@ -50,14 +52,15 @@
     <div class="demo">
       <div class="try" id="try">
         <p class="tag-line">Sample invoice</p>
-        <h2>A retailer paid <em>$1,840</em> too little</h2>
+        <h2>A retailer paid <em>$1,840</em> short</h2>
         <button class="sum" id="inspect" aria-label="Review the short payment on the sample invoice: $11,040 billed, $9,200 paid, $1,840 missing">
           <span>Billed<b>$11,040</b></span><span>Paid<b>$9,200</b></span><span class="gap">Missing<b>$1,840</b></span>
         </button>
         <ol class="plan" aria-label="What Mozart does">
-          <li class="done"><i><svg aria-hidden="true"><use href="#tick"/></svg></i>Finds it</li>
-          <li class="now"><i>2</i><span id="step">Calls the buyer</span></li>
-          <li><i>3</i>Follows up</li>
+          <li><i><svg aria-hidden="true"><use href="#map"/></svg></i>Maps your workflow</li>
+          <li><i><svg aria-hidden="true"><use href="#file"/></svg></i>Checks the documents</li>
+          <li><i><svg aria-hidden="true"><use href="#portal"/></svg></i>Works the portals</li>
+          <li class="now"><i><svg aria-hidden="true"><use id="step" href="#phone"/></svg></i>Chases the outcome</li>
         </ol>
         <div class="turn">
           <div class="turn-top">

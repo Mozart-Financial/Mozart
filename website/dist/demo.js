@@ -74,13 +74,13 @@ const channels=document.querySelectorAll('[data-channel]');
 const cta=select('#demo-form button');
 const wording={
   tel:{label:'US or Canadian phone number',hint:'Phone number',cta:'Call me',busy:'Calling…',
-    step:'Calls the buyer',
+    step:'phone',
     notice:'By choosing “Call me”, you agree to one automated, recorded AI call. Our team may follow up.',
     contact:'We’ve already called this number for a demo. Try again another day, or try email.',
     off:'Demo calls are paused right now. Try email, or book a demo.',
     unknown:'We couldn’t confirm the call. If your phone doesn’t ring in the next minute, try email.'},
   email:{label:'Email address',hint:'Email address',cta:'Email me',busy:'Sending…',
-    step:'Emails the buyer',
+    step:'mail',
     notice:'One demo email. Our team may follow up.',
     contact:'We’ve already emailed this address a demo. Check your inbox or spam folder.',
     off:'Demo emails are paused right now. Please book a demo instead.',
@@ -101,7 +101,7 @@ function pick(channel) {
   contact.setAttribute('aria-label',words.label);
   contact.placeholder=words.hint;
   select('#cta').textContent=words.cta;
-  select('#step').textContent=words.step;
+  select('#step').setAttribute('href','#'+words.step);
   notice(words.notice);
 }
 channels.forEach(btn=>btn.addEventListener('click',()=>{if(!cta.disabled)pick(btn.dataset.channel)}));
