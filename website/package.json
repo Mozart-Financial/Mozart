@@ -4,7 +4,7 @@
   "private": true,
   "description": "Mozart marketing site",
   "scripts": {
-    "build": "node --check dist/script.js && node --check dist/career-apply.mjs && node --check api/applications.mjs"
+    "build": "node --check dist/script.js && node --check dist/career-apply.mjs && node --check dist/navigation.js && node --check dist/catalog.js && node --check dist/demo.js && node --check api/demo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2"
